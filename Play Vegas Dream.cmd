@@ -28,7 +28,9 @@ if defined vegasSetupTried (
     goto invalid
 )
 set "vegasSetupTried=1"
-set "vegasRom=Vegas_dreams.nes"
+set "vegasRom=Vegas Dream.nes"
+if not exist "%vegasRom%" if exist "Vegas_dreams.nes" set "vegasRom=Vegas_dreams.nes"
+if not exist "%vegasRom%" if exist "private\Vegas Dream.nes" set "vegasRom=private\Vegas Dream.nes"
 :scan
 if "%~1"=="" goto preflight
 if "%~1"=="--help" goto help
@@ -39,7 +41,7 @@ goto scan
 :preflight
 if not exist "%vegasRom%" (
     echo Could not find the game at "%vegasRom%".
-    echo Put your US cartridge dump beside this launcher as Vegas_dreams.nes, or drag your .nes file onto the launcher.
+    echo Put your US cartridge dump beside this launcher as Vegas Dream.nes, or drag your .nes file onto the launcher.
     goto invalid
 )
 if not exist "setup.ps1" goto missing_setup

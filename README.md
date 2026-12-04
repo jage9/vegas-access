@@ -1,15 +1,15 @@
 # Vegas Access
 
-Accessibility for the NES classic Vegas Dreams. Hear the menus, bets, cards and story dialogue through your Windows screen reader.
+Accessibility for the NES game **Vegas Dream**. Hear the menus, bets, cards and story dialogue through your Windows screen reader.
 
 ## Getting started
 
-1. On 64-bit Windows 10 or 11, extract the ZIP to a folder in Documents. If you cloned the repository, open the project folder instead.
-2. Put your own US Vegas Dream ROM beside `Play Vegas Dream.cmd` and name it `Vegas_dreams.nes`. You can also keep the ROM where it is and drag its `.nes` file onto the launcher.
+1. [Download Vegas Access for Windows](https://github.com/jage9/vegas-access/releases/latest/download/vegas-access.zip) and extract the ZIP to a folder in Documents. You'll need 64-bit Windows 10 or 11.
+2. Put your own US Vegas Dream ROM beside `Play Vegas Dream.cmd` and name it `Vegas Dream.nes`. You can also keep the ROM where it is and drag its `.nes` file onto the launcher.
 3. Start your screen reader and open `Play Vegas Dream.cmd`. The first launch downloads Mesen and the Prism speech software. Setup uses an existing 64-bit Python 3.13 installation if it's compatible, or downloads its own copy. After that you can play offline.
 4. Focus the **Mesen game window** and listen for “Push Start button.” You can minimize the separate Script window. Closing it stops game speech.
 
-Updating an earlier playtest? Close Mesen and extract the new ZIP into the same folder to keep your saves and controller settings.
+To update, close Mesen and extract the new ZIP into the same folder to keep your saves and controller settings. If your ROM is already named `Vegas_dreams.nes`, you can keep that name.
 
 ## Play
 
@@ -37,7 +37,7 @@ When the game asks you to press A, it means NES A. On the default keyboard layou
 
 | Key | What you'll hear |
 | --- | --- |
-| ? (Shift + / on a US keyboard) | Help for the current screen |
+| Question Mark | Help for the current screen |
 | R | The last announcement, or your entry so far on a name or password grid |
 | T | Details on the current screen, such as the visible table, reel rows or Keno tickets |
 | B | Your bankroll. “Last shown” means the last amount the game displayed. |
@@ -60,11 +60,11 @@ If setup stops, the launcher leaves the error message on screen. If you report a
 
 `reader.lua` loads the screen readers in the `reader` folder. The Windows launcher in `play.py` sends their announcements to Prism. [How we made Vegas Dream speak](docs/how-we-made-vegas-dream-speak.html) explains how the reader recognizes a screen and decides when to speak.
 
-From a source checkout, run the following commands in PowerShell to set up the launcher tests and build the player ZIP. The ZIP is written to `.playtest\vegas-dreams-playtest.zip`.
+From a source checkout, run the following commands in PowerShell to set up the launcher tests and build `dist\vegas-access.zip`.
 
 ```powershell
 py -3.13-64 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests
-.\.venv\Scripts\python.exe tools\package_playtest.py
+.\.venv\Scripts\python.exe tools\package_release.py
 ```

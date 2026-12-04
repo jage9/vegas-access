@@ -13,6 +13,18 @@ import play
 
 
 class LauncherTests(unittest.TestCase):
+    def test_default_rom_supports_updates_and_a_private_copy(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            current = folder / "Vegas Dream.nes"
+            old = folder / "Vegas_dreams.nes"
+            private = folder / "private" / current.name
+            self.assertEqual(play.default_rom(folder), current)
+            private.parent.mkdir()
+            for path in (private, old, current):
+                path.touch()
+                self.assertEqual(play.default_rom(folder), path)
+
     def test_first_launch_checks_rom_before_running_setup(self):
         with TemporaryDirectory(prefix="Vegas Access test ") as temp:
             folder = Path(temp)
@@ -22,7 +34,7 @@ class LauncherTests(unittest.TestCase):
             result = subprocess.run('cmd.exe /d /s /c ""Play Vegas Dream.cmd" --text-only"',
                                     cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
             self.assertEqual(result.returncode, 2)
-            self.assertIn("Vegas_dreams.nes", result.stdout)
+            self.assertIn("Vegas Dream.nes", result.stdout)
             self.assertIn("drag", result.stdout)
             self.assertNotIn("Preparing Vegas Access", result.stdout)
 
@@ -46,7 +58,7 @@ class LauncherTests(unittest.TestCase):
             user32.GetForegroundWindow.return_value = 123
             user32.GetWindowThreadProcessId.side_effect = set_owner
             user32.GetWindowTextW.side_effect = set_title
-            title = "MesenCE - Vegas_dreams"
+            title = "MesenCE - Vegas Dream"
             self.assertTrue(play.game_has_focus(42))
             self.assertFalse(play.game_has_focus(99))
             title = "Script - reader.lua"

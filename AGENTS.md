@@ -1,4 +1,4 @@
-# Vegas Dreams accessibility
+# Vegas Dream accessibility
 
 Prefer the simplest correct solution and keep changes surgical. Follow repository and nested AGENTS.md instructions. Preserve unrelated user work. Use targeted inspection and validation, and cap large command output.
 

@@ -29,9 +29,9 @@
 .tools/
 .venv/
 __pycache__/
-.playtest/
+/dist/
 
-# Local playtesting and the separate publication checkout
+# Private research, game files, and playthrough notes
 captures/
 /Speech review/
-/public/
+/private/

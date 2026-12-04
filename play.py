@@ -1,4 +1,4 @@
-"""Launch Vegas Dreams in Mesen and relay Lua speech events through Prism."""
+"""Launch Vegas Dream in Mesen and relay Lua speech events through Prism."""
 
 from __future__ import annotations
 
@@ -18,7 +18,17 @@ import _winapi
 
 
 ROOT = Path(__file__).resolve().parent
-ROM = ROOT / "Vegas_dreams.nes"
+
+
+def default_rom(folder: Path) -> Path:
+    preferred = folder / "Vegas Dream.nes"
+    for path in (preferred, folder / "Vegas_dreams.nes", folder / "private" / preferred.name):
+        if path.is_file():
+            return path
+    return preferred
+
+
+ROM = default_rom(ROOT)
 MESEN = ROOT / ".tools" / "mesen-ce" / "Mesen.exe"
 LUA = ROOT / "reader.lua"
 EXPECTED_ROM_SHA256 = "c619b606dfb56e477e63062225c6a3439b45610f02daa88f99aac0ab0d2235e3"
@@ -101,7 +111,7 @@ def validate_files(rom: Path = ROM) -> None:
     if not rom.is_file():
         raise FileNotFoundError(
             f"Could not find the game at {rom}. Put your US cartridge dump beside Play Vegas Dream.cmd "
-            "as Vegas_dreams.nes, or drag your .nes file onto the launcher."
+            "as Vegas Dream.nes, or drag your .nes file onto the launcher."
         )
     if not MESEN.is_file():
         raise FileNotFoundError("Mesen is missing. Open Play Vegas Dream.cmd to run setup.")
@@ -235,7 +245,7 @@ def main() -> int:
         rom = args.rom.resolve()
         validate_files(rom)
         check_mesen_startup()
-        with tempfile.TemporaryDirectory(prefix="vegas-dreams-") as session_dir:
+        with tempfile.TemporaryDirectory(prefix="vegas-access-") as session_dir:
             speech_path = Path(session_dir) / "speech.tsv"
             speech_path.touch()
             env = os.environ.copy()
