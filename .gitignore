@@ -1,0 +1,37 @@
+# Cartridge dumps, emulator saves and recordings
+*.[nN][eE][sS]
+*.rom
+*.nam
+*.ram
+*.wram
+*.oam
+*.unf
+*.unif
+*.fds
+*.sav
+*.srm
+*.mmo
+*.mst
+*.mss
+/Saves/
+/SaveStates/
+/Screenshots/
+/Movies/
+
+# Downloaded tools and build output
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.whl
+*.log
+.tools/
+.venv/
+__pycache__/
+.playtest/
+
+# Local playtesting and the separate publication checkout
+captures/
+/Speech review/
+/public/

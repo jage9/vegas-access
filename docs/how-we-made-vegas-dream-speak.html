@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we made Vegas Dream speak</title>
+  <style>
+    html { color-scheme: light dark; }
+    body { max-width: 65ch; margin: 2rem auto; padding: 0 1rem; font: 1.125rem/1.55 system-ui, sans-serif; }
+    h1, h2 { line-height: 1.2; }
+    h2 { margin-top: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>How we made Vegas Dream speak</h1>
+    <p>We added speech in the emulator, Mesen Community Edition. The original game handles the
+      controls and decides what happens to each bet. A Lua script watches what the game draws
+      each frame. When a card turns over, for example, the script writes its name to a file.
+      A small Python program on Windows passes that line to the player’s screen reader through Prism.</p>
+
+    <h2>Start with one menu</h2>
+    <p>If you’re trying this with another NES game, you can reuse the part that sends speech to
+      Prism. The part you’ll need to work out is how your game draws its menus.</p>
+    <p>Take a screenshot of one menu, press Down, and take another. In the emulator, look at the
+      small pictures called tiles that make up the lettering. A fixed heading can tell your script
+      which menu is open. Compare the two cursor positions to see how the game marks the current
+      choice. The arrow may be a sprite, a picture the NES draws separately from the background.</p>
+    <p>Have the script remember the last choice it spoke. Press Down and then Up to check that
+      you hear both moves. Now let the controller sit. If the arrow blinks, the reader should stay quiet.</p>
+
+    <h2>What to say during play</h2>
+    <p>Our blackjack reader used to repeat the whole hand after a hit. During playtesting,
+      that made it hard to pick out the card that had just landed. Now you hear the new card.
+      The dealer’s hidden card stays “face down” until the game turns it over. Keno needs even
+      less speech. Move from 17 to 18 and you hear “18.”</p>
+    <p>Pressing <kbd>R</kbd> repeats the last announcement. <kbd>T</kbd> gives more detail about
+      the current screen. We put our own instructions on
+      the question mark key (<kbd>?</kbd>) so players can ask for help when they want it.</p>
+
+    <h2>Checking the timing</h2>
+    <p>We saved the button presses that got us to particular hands and menus. A separate test
+      script plays them back and saves screenshots. It also records the frame number for each
+      line of speech. For a blackjack payout, we can replay the same hand after an edit and
+      check that the reader announces the new balance when the amount appears on screen.</p>
+  </main>
+</body>
+</html>
