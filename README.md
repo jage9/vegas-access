@@ -9,7 +9,7 @@ Accessibility for the NES game **Vegas Dream**. Hear the menus, bets, cards and 
 3. Start your screen reader and open `Play Vegas Dream.cmd`. The first launch downloads Mesen and the Prism speech software. Setup uses an existing 64-bit Python 3.13 installation if it's compatible, or downloads its own copy. After that you can play offline.
 4. Focus the **Mesen game window** and listen for “Push Start button.” You can minimize the separate Script window. Closing it stops game speech.
 
-To update, close Mesen and extract the new ZIP into the same folder to keep your saves and controller settings. If your ROM is already named `Vegas_dreams.nes`, you can keep that name.
+To update, close Mesen and extract the new ZIP into the same folder to keep your saves and controller settings.
 
 ## Play
 
